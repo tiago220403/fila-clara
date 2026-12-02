@@ -1,6 +1,17 @@
 # Fila Clara
 
-Interface web e API local de chamados em JavaScript. Use Node.js 22.13 ou superior.
+Central de suporte demonstrativa para registrar, organizar e triar chamados. Combina uma interface web, uma API HTTP em JavaScript e persistência SQLite. Sugestões de triagem são revisadas por uma pessoa antes de salvar a decisão.
+
+![Fila de chamados com exemplo fictício](docs/interface.png)
+
+## Como executar
+
+Requer Node.js 22.13 ou superior, sem dependências externas.
+
+```bash
+git clone https://github.com/tiago220403/fila-clara.git
+cd fila-clara
+```
 
 ```powershell
 node server.mjs
@@ -66,3 +77,13 @@ Com a variável FILA_CLARA_MODELO configurada, o script avalia o modelo instalad
 - **Dúvidas de baixa prioridade.** Os cinco casos marcados como **Baixa** receberam **Média**. O modo por regras só produz **Média** ou **Alta**.
 
 A amostra é pequena e serve para encontrar padrões de erro. Os resultados acima são do modo por regras. A medição com um modelo Ollama está pendente.
+
+## Organização
+
+- `index.html`: interface e interação com a API.
+- `server.mjs`: servidor HTTP e banco de dados SQLite.
+- `sugestao.mjs`: regras locais e integração opcional com Ollama.
+- `avaliar.mjs` e `casos-avaliacao.json`: avaliação reproduzível com dados fictícios.
+
+Este é um protótipo local, sem autenticação multiusuário. Use apenas chamados fictícios.
+
